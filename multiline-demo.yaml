@@ -1,0 +1,12 @@
+application:
+  name: banking-portal
+
+  deployment_message: |
+    starting deploymnet.
+    Checking application health.
+    Deployment Completed.
+
+  notification: >
+    The banking application
+    as been deployed
+    successfully.

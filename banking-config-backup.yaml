@@ -1,0 +1,26 @@
+application:
+  name: banking-portal
+  version: "1.0"
+  enabled: true
+  port: 8080
+  environments: 
+    - dev
+    - test
+    - prod
+  regions: 
+    - ap-south-1
+    - me-central-1
+
+
+  servers:
+    - name: web-01
+      ip: "10.10.1.10"
+    - name: web-02
+      ip: "10.10.1.11"
+    - name: web-03
+      ip: "10.10.1.12"
+
+
+  monitoring:
+    enabled: true
+    interval_seconds: 60

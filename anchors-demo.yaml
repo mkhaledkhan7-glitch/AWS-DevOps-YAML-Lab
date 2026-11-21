@@ -1,0 +1,22 @@
+database:
+  defaults: &db_settings
+    ports: 5432
+    timeout: 30
+
+  development:
+    <<: *db_settings
+    host: dev-db.example.com
+
+  testing:
+    <<: *db_settings
+    host: test-db.example.com
+    timeout: 20
+
+  production:
+    <<: *db_settings
+    host: prod-db.example.com
+    timeout: 60
+  hr:
+    <<: *db_settings
+    host: hr-db.example.com
+    timeout: 50
