@@ -1,0 +1,35 @@
+
+name: YAML Validation CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate-yaml:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Welcome
+        run: echo "Welcome to GitHub Actions YAML"
+
+      - name: Pipeline Context
+        run: |
+          echo "Banking CI pipeline"
+          echo "Branch: ${{ github.ref_name }}"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: python -m pip install PyYAML
+
+      - name: Validate YAML files
+        run: |
+          python -c "import yaml, glob; files = glob.glob('*.yaml'); assert files, 'No YAML files found'; [yaml.safe_load(open(f)) for f in files]; print('Validated', len(files), 'YAML files')"
