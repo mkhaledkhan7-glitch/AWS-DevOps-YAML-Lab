@@ -8,7 +8,7 @@ on:
         description: "Select target environment"
         required: true
         type: choice
-        default: dev
+        default: prod
         options:
           - dev
           - test
