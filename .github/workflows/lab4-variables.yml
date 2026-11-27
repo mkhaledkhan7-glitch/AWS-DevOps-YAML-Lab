@@ -1,0 +1,30 @@
+
+name: Lab 4 - Variables and Parameters
+
+on:
+  workflow_dispatch:
+    inputs:
+      targetEnvironment:
+        description: "Select target environment"
+        required: true
+        type: choice
+        default: dev
+        options:
+          - dev
+          - test
+          - prod
+
+env:
+  APP_NAME: banking-portal
+
+jobs:
+  display-settings:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display Settings
+        env:
+          TARGET_ENV: ${{ inputs.targetEnvironment }}
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Target: $TARGET_ENV"
