@@ -1,0 +1,71 @@
+
+name: Lab 7 - Troubleshooting Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Debug Environment
+        run: |
+          pwd
+          ls -la
+
+      - name: Validate Source File
+        run: |
+          set -e
+          test -f index.html
+          echo "Source file exists"
+
+      - name: Package Website
+        run: |
+          mkdir -p dist
+          cp index.html dist/
+          ls -la dist
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: banking-site
+          path: dist/
+
+  test:
+    name: Test
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: banking-site
+          path: dist/
+
+      - name: Validate Website Content
+        run: |
+          set -e
+          ls -la dist
+          test -f dist/index.html
+          grep -q "Banking Portal" dist/index.html
+          echo "Website content validation passed"
+
+  deploy:
+    name: Deploy Simulation
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Simulate Deployment
+        run: |
+          echo "All validations passed"
+          echo "Banking Portal is ready for deployment"
