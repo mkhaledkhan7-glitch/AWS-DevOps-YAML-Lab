@@ -16,4 +16,4 @@ jobs:
   validate-readme:
     uses: ./.github/workflows/lab6-reusable.yml
     with:
-      fileName: README.md
+      fileName: missing-file.md
