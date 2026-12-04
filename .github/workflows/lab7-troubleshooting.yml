@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build
     name: Build
     runs-on: ubuntu-latest
 
@@ -56,7 +56,7 @@ jobs:
           set -e
           ls -la dist
           test -f dist/index.html
-          grep -q "Payment Gateway" dist/index.html
+          grep -q "Banking Portal" dist/index.html
           echo "Website content validation passed"
 
   deploy:
