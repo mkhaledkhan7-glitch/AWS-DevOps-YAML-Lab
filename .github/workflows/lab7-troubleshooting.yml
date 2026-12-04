@@ -24,7 +24,7 @@ jobs:
       - name: Validate Source File
         run: |
           set -e
-          test -f index.html
+          test -f missing.html
           echo "Source file exists"
 
       - name: Package Website
