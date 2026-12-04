@@ -14,6 +14,6 @@ jobs:
       fileName: index.html
 
   validate-readme:
-    uses: ./.github/workflows/wrong-template.yml
+    uses: ./.github/workflows/lab6-reusable.yml
     with:
       fileName: README.md
