@@ -24,7 +24,7 @@ jobs:
       - name: Validate Source File
         run: |
           set -e
-          test -f missing.html
+          test -f index.html
           echo "Source file exists"
 
       - name: Package Website
@@ -56,7 +56,7 @@ jobs:
           set -e
           ls -la dist
           test -f dist/index.html
-          grep -q "Banking Portal" dist/index.html
+          grep -q "Payment Gateway" dist/index.html
           echo "Website content validation passed"
 
   deploy:
