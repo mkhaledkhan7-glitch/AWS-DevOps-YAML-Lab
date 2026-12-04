@@ -1,0 +1,19 @@
+name: Lab 6 - Reusable Workflows
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  validate-html:
+    uses: ./.github/workflows/lab6-reusable.yml
+    with:
+      fileName: index.html
+
+  validate-readme:
+    uses: ./.github/workflows/lab6-reusable.yml
+    with:
+      fileName: README.md
